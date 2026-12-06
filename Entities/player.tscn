@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cbmbek81108au"]
 
 [ext_resource type="Script" uid="uid://b26j87bafkhpc" path="res://Scripts/player.gd" id="1_tcnsb"]
+[ext_resource type="Texture2D" uid="uid://6va3hh7qr7rx" path="res://Entities/1 - Penguin/Victory_Dance (16 x 16).png" id="2_eyssl"]
 [ext_resource type="Texture2D" uid="uid://4fhiblo40ckt" path="res://Entities/1 - Penguin/Idle (16 x 16).png" id="2_gb1tc"]
 [ext_resource type="Texture2D" uid="uid://bdo1050t2oopw" path="res://Entities/1 - Penguin/Ducking (16 x 16).png" id="2_kee72"]
 [ext_resource type="Texture2D" uid="uid://cr04k6pp0kwj3" path="res://Entities/1 - Penguin/Hurt (16 x 16).png" id="2_ua6mu"]
@@ -11,10 +12,16 @@
 [ext_resource type="Texture2D" uid="uid://bbxq7yqlbe5ra" path="res://Entities/1 - Penguin/Belly_Sliding (16 x 16).png" id="6_s1j76"]
 [ext_resource type="Texture2D" uid="uid://eccqax0dypcq" path="res://Entities/1 - Penguin/Swimming (16 x 16).png" id="9_xakct"]
 [ext_resource type="Texture2D" uid="uid://wiicvfjondf6" path="res://Entities/1 - Penguin/Wall_Slide (16x16).png" id="10_xy0x1"]
+[ext_resource type="AudioStream" uid="uid://phkj6bqkcsrl" path="res://Sounds/Jump_Sound.wav" id="12_k47j4"]
+[ext_resource type="AudioStream" uid="uid://bpi6xij8xqpqq" path="res://Sounds/Death_Sound.wav" id="13_klb6e"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gedjb"]
 radius = 6.0
 height = 16.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8qynv"]
+atlas = ExtResource("2_eyssl")
+region = Rect2(64, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xd3k7"]
 atlas = ExtResource("2_gb1tc")
@@ -112,7 +119,21 @@ region = Rect2(48, 0, 16, 16)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_8qynv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8qynv")
+}],
+"loop": 0,
+"name": &"AttackRight",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("2_ua6mu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xy0x1")
 }, {
 "duration": 1.0,
 "texture": ExtResource("3_xy0x1")
@@ -261,11 +282,12 @@ shape = SubResource("CapsuleShape2D_gedjb")
 z_index = 1
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_r3nkv")
-animation = &"Dead"
+animation = &"AttackRight"
+frame_progress = 1.0
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1592980803 groups=["Player"]]
 collision_layer = 2
-collision_mask = 500
+collision_mask = 3573
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=558465873]
 position = Vector2(0, 0.5)
@@ -280,7 +302,22 @@ one_shot = true
 target_position = Vector2(-8, 0)
 
 [node name="RightWallDetector" type="RayCast2D" parent="." unique_id=1784732045]
-target_position = Vector2(8, 0)
+position = Vector2(-8, 2)
+target_position = Vector2(17, -1)
+
+[node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=1301343433]
+stream = ExtResource("12_k47j4")
+volume_db = -15.656
+
+[node name="DeathSound" type="AudioStreamPlayer" parent="." unique_id=193846119]
+stream = ExtResource("13_klb6e")
+volume_db = -6.71
+
+[node name="SnowCubePosition" type="Node2D" parent="." unique_id=734132498]
+position = Vector2(7, -3)
+
+[node name="SnowCubeLeft" type="Node2D" parent="." unique_id=258448968]
+position = Vector2(-16, -3)
 
 [connection signal="area_entered" from="HitBox" to="." method="_on_hit_box_area_entered"]
 [connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

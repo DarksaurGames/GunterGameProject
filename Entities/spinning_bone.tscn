@@ -42,7 +42,7 @@ animations = [{
 "speed": 8.0
 }]
 
-[node name="SpinningBone" type="Area2D" unique_id=926557634 groups=["LethalArea"]]
+[node name="SpinningBone" type="Area2D" unique_id=926557634 groups=["Damage"]]
 collision_layer = 64
 collision_mask = 3
 script = ExtResource("1_eo5bi")

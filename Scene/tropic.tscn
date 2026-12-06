@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://n4mljkspxr6h"]
 
-[ext_resource type="PackedScene" uid="uid://be12fsjv7ndty" path="res://Entities/level_end.tscn" id="1_prgpd"]
 [ext_resource type="PackedScene" uid="uid://cbmbek81108au" path="res://Entities/player.tscn" id="1_wv76w"]
 [ext_resource type="TileSet" uid="uid://cu6ux7rj0amx2" path="res://Tiles/Terrain.tres" id="2_vj82b"]
 [ext_resource type="TileSet" uid="uid://b1yvamkox2ggj" path="res://Tiles/Decoration.tres" id="3_vj82b"]
@@ -16,9 +15,13 @@
 [ext_resource type="PackedScene" uid="uid://dhrnnnhp507hh" path="res://Entities/coin.tscn" id="12_f0yod"]
 [ext_resource type="PackedScene" uid="uid://bxs1k2888oul2" path="res://Entities/teasure.tscn" id="13_imdve"]
 [ext_resource type="PackedScene" uid="uid://bbkywlbxtp5po" path="res://Entities/moving_platform.tscn" id="16_ymkgh"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_prgpd"]
-size = Vector2(23, 179)
+[ext_resource type="Script" uid="uid://m7dmvkr4xni1" path="res://Scripts/hud.gd" id="17_cltap"]
+[ext_resource type="Texture2D" uid="uid://cjqlba8gjybxt" path="res://Sprites/Mini FX, Items & UI/Mini FX, Items & UI/Common Pick-ups/Coin (16 x 16).png" id="18_rax8e"]
+[ext_resource type="FontFile" uid="uid://d0e7edrugmkfe" path="res://Fontes/04B_30__.TTF" id="19_3mluo"]
+[ext_resource type="PackedScene" uid="uid://co6sgmslhhe0m" path="res://Scene/life_bar.tscn" id="20_3mluo"]
+[ext_resource type="AudioStream" uid="uid://wv5mhjmx7070" path="res://Sounds/Background_Sound.wav" id="20_rax8e"]
+[ext_resource type="PackedScene" uid="uid://l201ij4fud1n" path="res://Scene/Gunther_Portrait.tscn" id="21_3mluo"]
+[ext_resource type="PackedScene" uid="uid://ubrx1pjrtwg2" path="res://Entities/health_kit.tscn" id="21_6ffcu"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_iocqj"]
 animations = [{
@@ -36,16 +39,15 @@ animations = [{
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xugpm"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ffcu"]
+atlas = ExtResource("18_rax8e")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gedjb"]
+size = Vector2(30, 241)
+
 [node name="Tropic" type="Node2D" unique_id=2078344974]
 metadata/_edit_vertical_guides_ = [718.0, 778.0]
-
-[node name="LevelEnd" parent="." unique_id=1608072951 instance=ExtResource("1_prgpd")]
-position = Vector2(789, 150)
-next_level = "forest"
-
-[node name="CollisionShape2D" parent="LevelEnd" index="0" unique_id=54912209]
-position = Vector2(0, -60.5)
-shape = SubResource("RectangleShape2D_prgpd")
 
 [node name="Player" parent="." unique_id=1617193884 instance=ExtResource("1_wv76w")]
 position = Vector2(28, 11)
@@ -163,6 +165,9 @@ position = Vector2(288, 7)
 [node name="Coin6" parent="." unique_id=183153289 instance=ExtResource("12_f0yod")]
 position = Vector2(357, 134)
 
+[node name="Coin7" parent="." unique_id=529788237 instance=ExtResource("12_f0yod")]
+position = Vector2(687, 6)
+
 [node name="Teasure2" parent="." unique_id=1998085292 groups=["Teasure"] instance=ExtResource("13_imdve")]
 position = Vector2(366, -8)
 
@@ -180,9 +185,86 @@ position = Vector2(-15, 1)
 position = Vector2(618, 161)
 collision_mask = 2
 
-[node name="Target" parent="MovingPlatform" index="1" unique_id=999860113]
+[node name="Target" parent="MovingPlatform" index="2" unique_id=999860113]
 position = Vector2(0, -136)
 
-[editable path="LevelEnd"]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=31640580]
+script = ExtResource("17_cltap")
+
+[node name="Control" type="Control" parent="HUD" unique_id=1418090700]
+custom_minimum_size = Vector2(1516, 208)
+layout_mode = 3
+anchors_preset = 0
+offset_left = 285.0
+offset_right = 1801.0
+offset_bottom = 208.0
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control" unique_id=1241484154]
+custom_minimum_size = Vector2(1516, 208)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD/Control/MarginContainer" unique_id=700401451]
+custom_maximum_size = Vector2(82, 40)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/MarginContainer/PanelContainer" unique_id=348474979]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Control/MarginContainer/PanelContainer/MarginContainer" unique_id=1198147006]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HUD/Control/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1037618762]
+texture_filter = 1
+layout_mode = 2
+texture = SubResource("AtlasTexture_6ffcu")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="HUD/Control/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=307181878]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("19_3mluo")
+theme_override_font_sizes/font_size = 15
+text = "0/0"
+
+[node name="BackgroundSound" type="AudioStreamPlayer" parent="." unique_id=689510900]
+stream = ExtResource("20_rax8e")
+volume_db = -5.591
+pitch_scale = 0.94
+autoplay = true
+
+[node name="FinalGame" type="Area2D" parent="." unique_id=113473986]
+collision_layer = 1024
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FinalGame" unique_id=63121198]
+position = Vector2(790, 58)
+shape = SubResource("RectangleShape2D_gedjb")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1440548160]
+
+[node name="Gunther_Portrait" parent="CanvasLayer" unique_id=574290299 instance=ExtResource("21_3mluo")]
+position = Vector2(22.999998, 23)
+scale = Vector2(0.032944046, 0.034532823)
+
+[node name="LifeBar" parent="CanvasLayer" unique_id=1705962347 instance=ExtResource("20_3mluo")]
+offset_left = 44.0
+offset_top = 24.0
+offset_right = 119.0
+offset_bottom = 29.0
+
+[node name="HealthKit" parent="." unique_id=649951169 instance=ExtResource("21_6ffcu")]
+position = Vector2(576, 40)
+
+[connection signal="area_entered" from="FinalGame" to="Player" method="_on_final_game_area_entered"]
+
 [editable path="Teasure2"]
 [editable path="MovingPlatform"]

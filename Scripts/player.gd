@@ -9,7 +9,8 @@ enum PlayerState{ #Enumerador
 	slide,#6
 	wall, #7
 	swimming, #8
-	dead #9
+	dead, #9
+	attack_right
 	}
 @onready var player: CharacterBody2D = $"."
 @onready var collision_shape: CollisionShape2D = $CollisionShape2D
@@ -20,8 +21,13 @@ enum PlayerState{ #Enumerador
 @onready var hitbox_collision_shape: CollisionShape2D = $HitBox/CollisionShape2D
 @onready var left_wall_detector: RayCast2D = $LeftWallDetector
 @onready var right_wall_detector: RayCast2D = $RightWallDetector
+@onready var jump_sound: AudioStreamPlayer = $JumpSound
+@onready var death_sound: AudioStreamPlayer = $DeathSound
+@onready var snow_cube_position: Node2D = $SnowCubePosition
+@onready var snow_cube_left: Node2D = $SnowCubeLeft
+@onready var life_bar: ProgressBar = $"../CanvasLayer/LifeBar"
 
-
+@export var speed = 60
 @export var max_speed = 180.0
 @export var aceleration = 400
 @export var deceleration = 400
@@ -32,17 +38,29 @@ enum PlayerState{ #Enumerador
 @export var water_max_speed = 100
 @export var water_acceleration = 200
 
+#signal health_changed()
+#@export var health: int = 100:
+	#set(value):
+		#health = value
+		
+#var damage_areas
+
+const SNOW_CUBE = preload("res://Entities/snow_cube.tscn")
+#const SnowCube = preload("uid://bqjmlcvle35ac")
 const JUMP_VELOCITY = -300.0
 var status: PlayerState #var status só receberá valores do Enumerador
-var direction = 0 #Deve torná-la global, para as funções move() e update_direction() terem acesso à mesma
+var direction = 1 #Deve torná-la global, para as funções move() e update_direction() terem acesso à mesma
 var jump_count = 0
+var life_bar_count = 0
 
 func _ready() -> void:
 	go_to_idle_state()
+	
+	#damage_areas = get_tree().get_nodes_in_group("Damage")
+	#for damage_area in damage_areas:
+		#damage_area.body_entered.connect(take_hit.bind(damage_area))
 
 func _physics_process(delta: float) -> void:
-
-
 	
 	match status: #Mesma função do Switch, ele fica analisando uma escolha
 		PlayerState.idle:  #buscando detectá-la
@@ -57,6 +75,8 @@ func _physics_process(delta: float) -> void:
 			duck_state(delta)
 		PlayerState.slide:
 			slide_state(delta)
+		PlayerState.attack_right:
+			attack_right_state(delta)
 		PlayerState.wall:
 			wall_state(delta)
 		PlayerState.swimming:
@@ -76,6 +96,7 @@ func go_to_walk_state():
 	anim.play("Walk")
 	
 func go_to_jump_state():
+	jump_sound.play()
 	status = PlayerState.jump
 	anim.play("Jump")
 	velocity.y = JUMP_VELOCITY
@@ -98,6 +119,12 @@ func go_to_slide_state():
 	anim.play("Slide")
 	set_small_collider()
 	
+func go_to_attack_right_state():
+	status = PlayerState.attack_right
+	anim.play("AttackRight")
+	throw_cube()
+	return
+	
 func exit_from_slide_state():
 	set_large_collider()
 	
@@ -115,6 +142,7 @@ func go_to_swimming_state():
 	return
 
 func go_to_dead_state():
+	death_sound.play( )
 	
 	if status == PlayerState.dead:
 		return
@@ -143,6 +171,18 @@ func idle_state(delta): #Essas funções ocorrem eternamente quando são começa
 	if Input.is_action_pressed("duck"): #Verifica se já está apertado
 		go_to_duck_state()
 		return
+		
+	if Input.is_action_pressed("attack"):
+		go_to_attack_right_state()
+		return
+	
+	#if Input.is_action_pressed("attack") && direction == -1:
+		@warning_ignore("unreachable_code")
+		#snow_cube_position.flip_h = -1
+		#go_to_attack_right_state()
+		
+	#elif Input.is_action_just_released("attack"):
+		#go_to_idle_state()
 		
 func walk_state(delta):
 	apply_gravity(delta)
@@ -204,6 +244,7 @@ func duck_state(delta):
 		return
 		
 func slide_state(delta):
+	
 	apply_gravity(delta)
 	velocity.x = move_toward(velocity.x, 0, slide_desaceleration * delta)
 	
@@ -217,6 +258,10 @@ func slide_state(delta):
 		go_to_duck_state()
 		return
 		
+func attack_right_state(_delta):
+	if anim.frame == 1:
+		go_to_idle_state()
+
 func wall_state(delta):
 	
 	velocity.y += wall_acceleration * delta
@@ -255,7 +300,11 @@ func swimming_state(delta):
 		velocity.y = move_toward(velocity.y, 0, 200 * delta)
 	
 func dead_state(delta):
+		if anim.frame == 2:
+			death_sound.stream_paused = true
 		apply_gravity(delta)
+		Globals.coins_collected = 0
+		Globals.coins_in_scene = 0
 		
 func move(delta):
 #Segundo Bloco: Dá a velocidade, se Input, dando o movimento ao Player
@@ -303,16 +352,41 @@ func set_large_collider():
 	hitbox_collision_shape.shape.size.y = 15
 	hitbox_collision_shape.position.y = 0.5
 
+func throw_cube():
+	var new_cube = SNOW_CUBE.instantiate() #Cria a instância do objeto, mas não o coloca na cena
+	add_sibling(new_cube) #Posiciona o objeto instanciado na cena
+	if anim.flip_h == false:
+		direction = 1
+		new_cube.position = snow_cube_position.global_position #Referencia a posição do próprio BoneStartPosition,
+											#para os bones spawnarem dessa localidade
+		#new_cube.position.x += 60 * delta * direction
+	elif anim.flip_h == true:
+		direction = -1
+		new_cube.position = snow_cube_left.global_position
+		#new_cube.position.x += 60 * delta * direction
+	
+	new_cube.set_direction(direction)
+	
 func _on_hit_box_area_entered(area: Area2D) -> void:#Analisa quando uma Area/HitBox invade a outra
 	if area.is_in_group("Enemy"):
 		hit_enemy(area)		
 	elif area.is_in_group("LethalArea"):
+		life_bar.value = 0
 		hit_lethal_area(area)
 	elif area.is_in_group("PowerUp"):
 		max_jump_count += 1
+	elif area.is_in_group("Heal"):
+		life_bar.value += 20
+		#life_bar_count += life_bar.value
+	elif area.is_in_group("Damage"):
+		life_bar.value -= 30
+		#life_bar_count += life_bar.value
+		if life_bar.value == 0:
+			go_to_dead_state()
 		
 func _on_hit_box_body_entered(body: Node2D) -> void:
 	if body.is_in_group("LethalArea"):
+		life_bar.value = 0
 		go_to_dead_state()
 	elif body.is_in_group("Water"):
 		go_to_swimming_state()
@@ -320,7 +394,7 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
 func hit_enemy(area: Area2D):
 	if velocity.y > 0:
 		#inimigo morre
-		area.get_parent().take_damage() #Acessar o Skeleton inteiro, não só a HitBox, e o apaga por completo
+		area.get_parent().take_damage() #Acessar o Skeleton inteiro, não só a HitBox, e o dá dano
 		go_to_jump_state()
 		#Warning: Para a função area.get_parent() funcionar e acessar determinado pai
 		#de uma determinada HitBox, você deve selecionar a HitBox primeiro, antes 
@@ -339,7 +413,14 @@ func hit_lethal_area(_area: Area2D):
 func _on_reload_timer_timeout() -> void:
 		get_tree().reload_current_scene() #Quando o Timer termina, a cena em questão é reiniciada
 
-
 func _on_hit_box_body_exited(body: Node2D) -> void:
 	if body.is_in_group("Water"):
 		go_to_jump_state()
+
+func _on_final_game_area_entered(area: Area2D) -> void:
+	get_tree().change_scene_to_file("res://Scene/ranking_interface.tscn")
+	
+#func take_hit(body = Node2D, damage_area = Area2D):
+	#if body == self:
+		#health -= damage_area.damage
+		#health_changed.emit()

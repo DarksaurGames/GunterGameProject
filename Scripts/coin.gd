@@ -7,11 +7,13 @@ enum CoinState{
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var coin: Area2D = $"."
+@onready var coin_sound: AudioStreamPlayer = $CoinSound
 
 var status : CoinState
 
 func _ready() -> void:
 	go_to_idle_state()
+	Globals.coins_in_scene += 1
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -27,6 +29,7 @@ func go_to_idle_state():
 	anim.play("Idle")
 	
 func go_to_destroy_state():
+	coin_sound.play()
 	status = CoinState.destroy
 	
 func idle_state(_delta):
@@ -39,5 +42,6 @@ func destroy_state(_delta):
 	
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Player"):
+		Globals.coins_collected += 1
 		go_to_destroy_state()
 		

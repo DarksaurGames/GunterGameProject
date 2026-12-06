@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b5uvwxhrqsp0p"]
+
+[ext_resource type="Script" uid="uid://c5qkrhqc3k176" path="res://Scripts/save_system.gd" id="1_hu7dr"]
+
+[node name="SaveSystem" type="Node" unique_id=1922318078]
+script = ExtResource("1_hu7dr")

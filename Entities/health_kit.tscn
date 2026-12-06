@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ubrx1pjrtwg2"]
+
+[ext_resource type="Script" uid="uid://cl0yeikb43n5d" path="res://Scripts/health_kit.gd" id="1_jg6r3"]
+[ext_resource type="Texture2D" uid="uid://cjat7fh2xg434" path="res://Sprites/Mini FX, Items & UI/Mini FX, Items & UI/Common Pick-ups/Health_Kit (16 x 16).png" id="1_joe1m"]
+[ext_resource type="Texture2D" uid="uid://6nqjdw4px85c" path="res://Sprites/Mini FX, Items & UI/Mini FX, Items & UI/Effects/Bright_Sparkle (16 x 16).png" id="3_u8ihp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gedjb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qvu81"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_joe1m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u8ihp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u8ihp")
+}],
+"loop": 0,
+"name": &"Heal",
+"speed": 5.0
+}]
+
+[node name="HealthKit" type="Area2D" unique_id=649951169 groups=["Heal"]]
+collision_layer = 2048
+collision_mask = 2
+script = ExtResource("1_jg6r3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1324356996]
+shape = SubResource("RectangleShape2D_gedjb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=849728841]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_qvu81")
+animation = &"Heal"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

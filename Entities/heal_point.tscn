@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dkwu0xx2exccd"]
+
+[ext_resource type="Texture2D" uid="uid://cjat7fh2xg434" path="res://Sprites/Mini FX, Items & UI/Mini FX, Items & UI/Common Pick-ups/Health_Kit (16 x 16).png" id="1_iinup"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gedjb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qvu81"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_iinup")
+}],
+"loop": 1,
+"name": &"HealthKit",
+"speed": 5.0
+}]
+
+[node name="HealthKit" type="Area2D" unique_id=649951169]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1324356996]
+shape = SubResource("RectangleShape2D_gedjb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=849728841]
+sprite_frames = SubResource("SpriteFrames_qvu81")
+animation = &"HealthKit"

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cjqlba8gjybxt" path="res://Sprites/Mini FX, Items & UI/Mini FX, Items & UI/Common Pick-ups/Coin (16 x 16).png" id="1_4jiie"]
 [ext_resource type="Script" uid="uid://c8ek2cc1hi4cp" path="res://Scripts/coin.gd" id="1_6jfkh"]
 [ext_resource type="Texture2D" uid="uid://cbyr4qtfkb1ud" path="res://Sprites/Mini FX, Items & UI/Mini FX, Items & UI/Effects/Yellow_Sparkle (16 x 16).png" id="2_y55b1"]
+[ext_resource type="AudioStream" uid="uid://datj13vfjeqjs" path="res://Sounds/Coin_Sound.wav" id="4_fbuj7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gedjb"]
 radius = 8.0
@@ -92,5 +93,8 @@ scale = Vector2(0.66249996, 0.765625)
 sprite_frames = SubResource("SpriteFrames_gedjb")
 animation = &"Destroy"
 autoplay = "Idle"
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="." unique_id=441602356]
+stream = ExtResource("4_fbuj7")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

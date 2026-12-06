@@ -58,8 +58,9 @@ func go_to_attack_state():
 func go_to_dead_state():
 	status = SkeletonState.dead
 	anim.play("Dead")
-	hit_box.process_mode = Node.PROCESS_MODE_DISABLED #Desliga o colisor do inimigo,
+	#hit_box.process_mode = Node.PROCESS_MODE_DISABLED #Desliga o colisor do inimigo,
 	#evitando que o player interaja com a sua HitBox, após o mesmo morrer
+	hit_box.queue_free()
 	
 func walk_state(_delta):
 	if anim.frame == 3 or anim.frame == 4:
@@ -102,3 +103,14 @@ func _on_animated_sprite_2d_animation_finished() -> void:
 	if anim.animation == "Attack":
 		go_to_walk_state()
 		return
+
+func _on_hit_box_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Weapon"):
+		take_damage()
+		
+
+
+func _on_hit_box_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Weapon"):
+		take_damage()
+		#hit_box.queue_free()

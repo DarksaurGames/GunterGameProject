@@ -18,6 +18,13 @@
 [ext_resource type="PackedScene" uid="uid://dhrnnnhp507hh" path="res://Entities/coin.tscn" id="14_3tkwh"]
 [ext_resource type="PackedScene" uid="uid://bxs1k2888oul2" path="res://Entities/teasure.tscn" id="15_a2akr"]
 [ext_resource type="PackedScene" uid="uid://bbkywlbxtp5po" path="res://Entities/moving_platform.tscn" id="17_h6do7"]
+[ext_resource type="Texture2D" uid="uid://cjqlba8gjybxt" path="res://Sprites/Mini FX, Items & UI/Mini FX, Items & UI/Common Pick-ups/Coin (16 x 16).png" id="19_ckxmv"]
+[ext_resource type="Script" uid="uid://m7dmvkr4xni1" path="res://Scripts/hud.gd" id="19_mvrgn"]
+[ext_resource type="FontFile" uid="uid://d0e7edrugmkfe" path="res://Fontes/04B_30__.TTF" id="21_dxbav"]
+[ext_resource type="AudioStream" uid="uid://wv5mhjmx7070" path="res://Sounds/Background_Sound.wav" id="22_dxbav"]
+[ext_resource type="PackedScene" uid="uid://co6sgmslhhe0m" path="res://Scene/life_bar.tscn" id="23_5aiou"]
+[ext_resource type="PackedScene" uid="uid://l201ij4fud1n" path="res://Scene/Gunther_Portrait.tscn" id="24_p8ybx"]
+[ext_resource type="PackedScene" uid="uid://ubrx1pjrtwg2" path="res://Entities/health_kit.tscn" id="25_470xt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p1i8u"]
 texture = ExtResource("10_p1i8u")
@@ -67,6 +74,10 @@ size = Vector2(23, 197)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gedjb"]
 size = Vector2(20, 203)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gedjb"]
+atlas = ExtResource("19_ckxmv")
+region = Rect2(0, 0, 16, 16)
 
 [node name="Forest" type="Node2D" unique_id=1040860776]
 metadata/_edit_vertical_guides_ = [858.0]
@@ -241,26 +252,72 @@ position = Vector2(424, 154)
 position = Vector2(473, 148)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1045347848]
+script = ExtResource("19_mvrgn")
 
-[node name="Control" type="Control" parent="HUD" unique_id=565119676]
+[node name="Control" type="Control" parent="HUD" unique_id=1146966993]
+custom_minimum_size = Vector2(1516, 208)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 1516.0
-offset_bottom = 208.0
-
-[node name="Container" type="MarginContainer" parent="HUD/Control" unique_id=539337110]
-layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="CoinsContainer" type="HBoxContainer" parent="HUD/Control/Container" unique_id=992413080]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control" unique_id=2132264030]
+custom_minimum_size = Vector2(1516, 208)
+layout_mode = 0
+offset_left = 285.0
+offset_right = 1801.0
+offset_bottom = 208.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD/Control/MarginContainer" unique_id=478574371]
+custom_maximum_size = Vector2(82, 40)
 layout_mode = 2
 
-[node name="CoinsIcon" type="TextureRect" parent="HUD/Control/Container/CoinsContainer" unique_id=162569043]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/Control/MarginContainer/PanelContainer" unique_id=1848496303]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Control/MarginContainer/PanelContainer/MarginContainer" unique_id=1145962258]
 layout_mode = 2
 
-[node name="CoinsCounter" type="Label" parent="HUD/Control/Container/CoinsContainer" unique_id=1374343960]
+[node name="TextureRect" type="TextureRect" parent="HUD/Control/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=580201809]
+texture_filter = 1
 layout_mode = 2
+texture = SubResource("AtlasTexture_gedjb")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="HUD/Control/MarginContainer/PanelContainer/MarginContainer/HBoxContainer" unique_id=1947973829]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("21_dxbav")
+theme_override_font_sizes/font_size = 15
+text = "0/0"
+
+[node name="BackgroundSound" type="AudioStreamPlayer" parent="." unique_id=1257868592]
+stream = ExtResource("22_dxbav")
+volume_db = -5.591
+pitch_scale = 0.94
+autoplay = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1550522122]
+
+[node name="LifeBar" parent="CanvasLayer" unique_id=1705962347 instance=ExtResource("23_5aiou")]
+offset_left = 41.0
+offset_top = 21.0
+offset_right = 116.0
+offset_bottom = 26.0
+
+[node name="Gunther_Portrait" parent="CanvasLayer" unique_id=574290299 instance=ExtResource("24_p8ybx")]
+position = Vector2(20, 21)
+scale = Vector2(0.033370152, 0.034396037)
+
+[node name="HealthKit" parent="." unique_id=649951169 instance=ExtResource("25_470xt")]
+position = Vector2(880, 72)
 
 [editable path="LevelEnd"]
 [editable path="Teasure1"]

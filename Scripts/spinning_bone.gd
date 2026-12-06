@@ -4,6 +4,8 @@ extends Area2D
 
 var speed = 60
 var direction = 1
+@export var damage: int = 20
+
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

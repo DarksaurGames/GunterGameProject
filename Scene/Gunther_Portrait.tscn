@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://l201ij4fud1n"]
+
+[ext_resource type="Texture2D" uid="uid://cyehghflc8q2d" path="res://Scripts/Nova Identidade Visual--_ Darksaur Games (2).png" id="1_k8n3b"]
+
+[node name="Gunther_Portrait" type="Sprite2D" unique_id=574290299]
+z_index = 1
+position = Vector2(138.00002, 105)
+scale = Vector2(0.2317761, 0.23072387)
+texture = ExtResource("1_k8n3b")

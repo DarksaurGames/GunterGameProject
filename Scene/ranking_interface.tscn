@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bkse4kgwiujro"]
+
+[ext_resource type="Script" uid="uid://bmrorm2hkou88" path="res://Scripts/ranking_interface.gd" id="1_hsmu0"]
+
+[node name="RankingInterface" type="Control" unique_id=613419720]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 52.0
+offset_top = 3.0
+offset_right = 341.0
+offset_bottom = 199.0
+script = ExtResource("1_hsmu0")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1271477082]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.5
+offset_top = -108.5
+offset_right = 68.5
+offset_bottom = 108.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MoedasLabel" type="Label" parent="VBoxContainer" unique_id=350643006]
+layout_mode = 2
+text = "Moedas: 0"
+horizontal_alignment = 1
+
+[node name="NivelLabel" type="Label" parent="VBoxContainer" unique_id=1791097078]
+layout_mode = 2
+text = "Nível: 1"
+horizontal_alignment = 1
+
+[node name="AddMoedaButton" type="Button" parent="VBoxContainer" unique_id=1168940473]
+layout_mode = 2
+text = "+1 Moeda"
+
+[node name="AddNivelButton" type="Button" parent="VBoxContainer" unique_id=391056187]
+layout_mode = 2
+text = "+1 Nível"
+
+[node name="SaveButton" type="Button" parent="VBoxContainer" unique_id=2115723868]
+layout_mode = 2
+text = "Salvar progresso"
+
+[node name="FeedbackLabel" type="Label" parent="VBoxContainer" unique_id=1484454477]
+layout_mode = 2
+text = "Bem vindo!"
+horizontal_alignment = 1
+
+[node name="LogoutButton" type="Button" parent="VBoxContainer" unique_id=1461997153]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0.5, 0.5)
+text = "Sair"
+
+[connection signal="pressed" from="VBoxContainer/AddMoedaButton" to="." method="_on_add_moeda_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/AddNivelButton" to="." method="_on_add_nivel_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/LogoutButton" to="." method="_on_logout_button_pressed"]

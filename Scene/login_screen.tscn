@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cdgx5s8yb6kfw"]
+
+[ext_resource type="Script" uid="uid://dfp2ti1a2s3an" path="res://Scripts/login_screen.gd" id="1_a6lnx"]
+[ext_resource type="Script" uid="uid://dgo8uha0ss7v1" path="res://Scripts/auth.gd" id="1_giesq"]
+
+[node name="LoginScreen" type="Control" unique_id=914861240]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_a6lnx")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=865750677]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EmailInput" type="LineEdit" parent="VBoxContainer" unique_id=273202392]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+placeholder_text = "Email"
+
+[node name="PasswordInput" type="LineEdit" parent="VBoxContainer" unique_id=1370379235]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+placeholder_text = "Senha"
+secret = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1890655306]
+layout_mode = 2
+
+[node name="RegisterButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=890022979]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Cadastrar"
+
+[node name="LoginButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1928116575]
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Login"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=459505256]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 35
+text = "Sair"
+
+[node name="FeedbackLabel" type="Label" parent="VBoxContainer" unique_id=1949563503]
+layout_mode = 2
+
+[node name="Auth" type="Node" parent="." unique_id=1298330704]
+script = ExtResource("1_giesq")
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/RegisterButton" to="." method="_on_register_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/LoginButton" to="." method="_on_login_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
