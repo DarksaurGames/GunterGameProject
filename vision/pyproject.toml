@@ -1,0 +1,21 @@
+[project]
+name = "gunter-hand-tracker"
+version = "0.1.0"
+description = "Módulo de visão computacional (MediaPipe + UDP) para o GunterGameProject"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "mediapipe>=0.10.14",
+    "opencv-python>=4.9.0",
+]
+
+[project.scripts]
+hand-tracker = "vision.main:main"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["vision*"]
+
