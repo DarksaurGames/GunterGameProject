@@ -1,0 +1,119 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/vision_player.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://Entities/1 - Penguin/Idle (16 x 16).png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://Entities/1 - Penguin/Swimming (16 x 16).png" id="3_swim"]
+[ext_resource type="Texture2D" path="res://Entities/1 - Penguin/Jump (16 x 16).png" id="4_jump"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vision"]
+radius = 5.0
+height = 11.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hitbox"]
+radius = 7.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_0"]
+atlas = ExtResource("2_idle")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
+atlas = ExtResource("2_idle")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
+atlas = ExtResource("2_idle")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
+atlas = ExtResource("2_idle")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_4"]
+atlas = ExtResource("2_idle")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim_0"]
+atlas = ExtResource("3_swim")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim_1"]
+atlas = ExtResource("3_swim")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim_2"]
+atlas = ExtResource("3_swim")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_swim_3"]
+atlas = ExtResource("3_swim")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vision_player"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_4")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_swim_3")
+}],
+"loop": true,
+"name": &"Swimming",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_jump")
+}],
+"loop": false,
+"name": &"Jump",
+"speed": 5.0
+}]
+
+[node name="VisionPlayer" type="CharacterBody2D" groups=["Player"]]
+z_index = 2
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_vision")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_vision_player")
+animation = &"Idle"
+
+[node name="HitBox" type="Area2D" parent="." groups=["Player"]]
+collision_layer = 2
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_hitbox")
+

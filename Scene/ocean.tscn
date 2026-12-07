@@ -1,0 +1,784 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/ocean.gd" id="1_stage"]
+[ext_resource type="Script" path="res://Scripts/underwater_bg.gd" id="2_fx"]
+[ext_resource type="Texture2D" path="res://Sprites/Seasonal Tilesets/5 - Misc. universal tiles/Water_frames (16 x 32).png" id="3_water"]
+[ext_resource type="Texture2D" path="res://Sprites/Seasonal Tilesets/3 - Tropics/undewater_terrain.png" id="4_sand"]
+[ext_resource type="PackedScene" path="res://Entities/vision_player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://Entities/vision_obstacle.tscn" id="6_obstacle"]
+[ext_resource type="PackedScene" path="res://Entities/vision_exit.tscn" id="7_exit"]
+[ext_resource type="PackedScene" uid="uid://dhrnnnhp507hh" path="res://Entities/coin.tscn" id="8_coin"]
+
+[sub_resource type="Gradient" id="Gradient_ocean"]
+colors = PackedColorArray(0.14902, 0.384314, 0.670588, 1, 0.054902, 0.164706, 0.345098, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ocean"]
+gradient = SubResource("Gradient_ocean")
+fill_from = Vector2(0, 0)
+fill_to = Vector2(0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_surface"]
+atlas = ExtResource("3_water")
+region = Rect2(0, 10, 16, 10)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_seabed"]
+atlas = ExtResource("4_sand")
+region = Rect2(16, 0, 32, 16)
+filter_clip = true
+
+[node name="Ocean" type="Node2D"]
+script = ExtResource("1_stage")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="OceanGradient" type="TextureRect" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ocean")
+
+[node name="Surface" type="TextureRect" parent="BackgroundLayer"]
+texture_filter = 1
+texture_repeat = 2
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 10.0
+grow_horizontal = 2
+texture = SubResource("AtlasTexture_surface")
+stretch_mode = 1
+
+[node name="UnderwaterFX" type="Control" parent="BackgroundLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_fx")
+
+[node name="Seabed" type="TextureRect" parent="BackgroundLayer"]
+texture_filter = 1
+texture_repeat = 2
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("AtlasTexture_seabed")
+stretch_mode = 1
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="Ato1Rock_1" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(132, 174)
+obstacle_type = 2
+
+[node name="Ato1Rock_2" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(148, 174)
+obstacle_type = 2
+
+[node name="Ato1Rock_3" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(164, 174)
+obstacle_type = 2
+
+[node name="Ato1RockTop_4" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(148, 160)
+obstacle_type = 2
+
+[node name="Ato1Beam_5" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(268, 42)
+obstacle_type = 3
+
+[node name="Ato1Beam_6" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(268, 58)
+obstacle_type = 3
+
+[node name="Ato2IceWall_7" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 14)
+obstacle_type = 4
+
+[node name="Ato2IceWall_8" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 30)
+obstacle_type = 4
+
+[node name="Ato2IceWall_9" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 46)
+obstacle_type = 1
+
+[node name="Ato2IceWall_10" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 62)
+obstacle_type = 1
+
+[node name="Ato2IceWall_11" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 78)
+obstacle_type = 1
+
+[node name="Ato2IceWall_12" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 94)
+obstacle_type = 1
+
+[node name="Ato2IceWall_13" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 110)
+obstacle_type = 1
+
+[node name="Ato2IceWall_14" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 126)
+obstacle_type = 1
+
+[node name="Ato2IceWall_15" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 142)
+obstacle_type = 1
+
+[node name="Ato2IceWall_16" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 158)
+obstacle_type = 4
+
+[node name="Ato2IceWall_17" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(408, 174)
+obstacle_type = 4
+
+[node name="Ato2Rock_18" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(530, 174)
+obstacle_type = 2
+
+[node name="Ato2Rock_19" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(546, 174)
+obstacle_type = 2
+
+[node name="Ato2Rock_20" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(596, 174)
+obstacle_type = 2
+
+[node name="Ato3SplitWall_21" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 14)
+obstacle_type = 4
+
+[node name="Ato3SplitWall_22" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 30)
+obstacle_type = 1
+
+[node name="Ato3SplitWall_23" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 46)
+obstacle_type = 1
+
+[node name="Ato3SplitWall_24" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 62)
+obstacle_type = 1
+
+[node name="Ato3SplitWall_25" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 78)
+obstacle_type = 4
+
+[node name="Ato3SplitWall_26" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 94)
+obstacle_type = 4
+
+[node name="Ato3SplitWall_27" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 110)
+obstacle_type = 4
+
+[node name="Ato3SplitWall_28" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 126)
+obstacle_type = 0
+
+[node name="Ato3SplitWall_29" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 142)
+obstacle_type = 0
+
+[node name="Ato3SplitWall_30" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 158)
+obstacle_type = 0
+
+[node name="Ato3SplitWall_31" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(712, 174)
+obstacle_type = 4
+
+[node name="Ato3Divider_32" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(760, 94)
+obstacle_type = 3
+
+[node name="Ato3Divider_33" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(792, 94)
+obstacle_type = 3
+
+[node name="Ato3Divider_34" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(824, 94)
+obstacle_type = 3
+
+[node name="Ato3Rock_35" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(924, 174)
+obstacle_type = 2
+
+[node name="Ato3Rock_36" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(940, 174)
+obstacle_type = 2
+
+[node name="CaveTop1_37" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1040, 14)
+obstacle_type = 3
+
+[node name="CaveBot1_38" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1040, 110)
+obstacle_type = 3
+
+[node name="CaveFill1_39" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1040, 126)
+obstacle_type = 3
+
+[node name="CaveFill1_40" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1040, 142)
+obstacle_type = 3
+
+[node name="CaveFill1_41" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1040, 158)
+obstacle_type = 3
+
+[node name="CaveFill1_42" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1040, 174)
+obstacle_type = 3
+
+[node name="CaveTop1_43" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1072, 14)
+obstacle_type = 3
+
+[node name="CaveBot1_44" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1072, 110)
+obstacle_type = 3
+
+[node name="CaveFill1_45" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1072, 126)
+obstacle_type = 3
+
+[node name="CaveFill1_46" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1072, 142)
+obstacle_type = 3
+
+[node name="CaveFill1_47" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1072, 158)
+obstacle_type = 3
+
+[node name="CaveFill1_48" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1072, 174)
+obstacle_type = 3
+
+[node name="CaveTop1_49" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1104, 14)
+obstacle_type = 3
+
+[node name="CaveBot1_50" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1104, 110)
+obstacle_type = 3
+
+[node name="CaveFill1_51" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1104, 126)
+obstacle_type = 3
+
+[node name="CaveFill1_52" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1104, 142)
+obstacle_type = 3
+
+[node name="CaveFill1_53" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1104, 158)
+obstacle_type = 3
+
+[node name="CaveFill1_54" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1104, 174)
+obstacle_type = 3
+
+[node name="CaveTop1_55" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1136, 14)
+obstacle_type = 3
+
+[node name="CaveBot1_56" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1136, 110)
+obstacle_type = 3
+
+[node name="CaveFill1_57" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1136, 126)
+obstacle_type = 3
+
+[node name="CaveFill1_58" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1136, 142)
+obstacle_type = 3
+
+[node name="CaveFill1_59" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1136, 158)
+obstacle_type = 3
+
+[node name="CaveFill1_60" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1136, 174)
+obstacle_type = 3
+
+[node name="CaveTop1_61" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1168, 14)
+obstacle_type = 3
+
+[node name="CaveBot1_62" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1168, 110)
+obstacle_type = 3
+
+[node name="CaveFill1_63" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1168, 126)
+obstacle_type = 3
+
+[node name="CaveFill1_64" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1168, 142)
+obstacle_type = 3
+
+[node name="CaveFill1_65" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1168, 158)
+obstacle_type = 3
+
+[node name="CaveFill1_66" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1168, 174)
+obstacle_type = 3
+
+[node name="CaveIcePlug_67" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1112, 30)
+obstacle_type = 1
+
+[node name="CaveIcePlug_68" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1112, 46)
+obstacle_type = 1
+
+[node name="CaveIcePlug_69" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1112, 62)
+obstacle_type = 1
+
+[node name="CaveIcePlug_70" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1112, 78)
+obstacle_type = 1
+
+[node name="CaveIcePlug_71" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1112, 94)
+obstacle_type = 1
+
+[node name="CaveFill2_72" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1304, 14)
+obstacle_type = 3
+
+[node name="CaveFill2_73" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1304, 30)
+obstacle_type = 3
+
+[node name="CaveFill2_74" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1304, 46)
+obstacle_type = 3
+
+[node name="CaveFill2_75" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1304, 62)
+obstacle_type = 3
+
+[node name="CaveTop2_76" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1304, 78)
+obstacle_type = 3
+
+[node name="CaveBot2_77" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1304, 174)
+obstacle_type = 3
+
+[node name="CaveFill2_78" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1336, 14)
+obstacle_type = 3
+
+[node name="CaveFill2_79" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1336, 30)
+obstacle_type = 3
+
+[node name="CaveFill2_80" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1336, 46)
+obstacle_type = 3
+
+[node name="CaveFill2_81" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1336, 62)
+obstacle_type = 3
+
+[node name="CaveTop2_82" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1336, 78)
+obstacle_type = 3
+
+[node name="CaveBot2_83" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1336, 174)
+obstacle_type = 3
+
+[node name="CaveFill2_84" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1368, 14)
+obstacle_type = 3
+
+[node name="CaveFill2_85" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1368, 30)
+obstacle_type = 3
+
+[node name="CaveFill2_86" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1368, 46)
+obstacle_type = 3
+
+[node name="CaveFill2_87" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1368, 62)
+obstacle_type = 3
+
+[node name="CaveTop2_88" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1368, 78)
+obstacle_type = 3
+
+[node name="CaveBot2_89" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1368, 174)
+obstacle_type = 3
+
+[node name="CaveFill2_90" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1400, 14)
+obstacle_type = 3
+
+[node name="CaveFill2_91" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1400, 30)
+obstacle_type = 3
+
+[node name="CaveFill2_92" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1400, 46)
+obstacle_type = 3
+
+[node name="CaveFill2_93" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1400, 62)
+obstacle_type = 3
+
+[node name="CaveTop2_94" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1400, 78)
+obstacle_type = 3
+
+[node name="CaveBot2_95" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1400, 174)
+obstacle_type = 3
+
+[node name="CaveFill2_96" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1432, 14)
+obstacle_type = 3
+
+[node name="CaveFill2_97" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1432, 30)
+obstacle_type = 3
+
+[node name="CaveFill2_98" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1432, 46)
+obstacle_type = 3
+
+[node name="CaveFill2_99" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1432, 62)
+obstacle_type = 3
+
+[node name="CaveTop2_100" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1432, 78)
+obstacle_type = 3
+
+[node name="CaveBot2_101" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1432, 174)
+obstacle_type = 3
+
+[node name="CaveStonePlug_102" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1376, 94)
+obstacle_type = 0
+
+[node name="CaveStonePlug_103" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1376, 110)
+obstacle_type = 0
+
+[node name="CaveStonePlug_104" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1376, 126)
+obstacle_type = 0
+
+[node name="CaveStonePlug_105" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1376, 142)
+obstacle_type = 0
+
+[node name="CaveStonePlug_106" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1376, 158)
+obstacle_type = 0
+
+[node name="Ato4Rock_107" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1530, 174)
+obstacle_type = 2
+
+[node name="Ato4Rock_108" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1546, 174)
+obstacle_type = 2
+
+[node name="ClimaxIce_109" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1720, 62)
+obstacle_type = 1
+
+[node name="ClimaxIce_110" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1720, 78)
+obstacle_type = 1
+
+[node name="ClimaxIce_111" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1720, 94)
+obstacle_type = 1
+
+[node name="ClimaxIce_112" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1720, 110)
+obstacle_type = 1
+
+[node name="ClimaxWall_113" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 14)
+obstacle_type = 4
+
+[node name="ClimaxWall_114" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 30)
+obstacle_type = 4
+
+[node name="ClimaxWall_115" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 46)
+obstacle_type = 4
+
+[node name="ClimaxWall_116" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 62)
+obstacle_type = 0
+
+[node name="ClimaxWall_117" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 78)
+obstacle_type = 0
+
+[node name="ClimaxWall_118" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 94)
+obstacle_type = 0
+
+[node name="ClimaxWall_119" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 110)
+obstacle_type = 0
+
+[node name="ClimaxWall_120" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 126)
+obstacle_type = 4
+
+[node name="ClimaxWall_121" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 142)
+obstacle_type = 4
+
+[node name="ClimaxWall_122" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 158)
+obstacle_type = 4
+
+[node name="ClimaxWall_123" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1736, 174)
+obstacle_type = 4
+
+[node name="FinalRock_124" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1880, 174)
+obstacle_type = 2
+
+[node name="FinalRock_125" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1896, 174)
+obstacle_type = 2
+
+[node name="FinalRock_126" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(1968, 174)
+obstacle_type = 2
+
+[node name="FinalRock_127" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2020, 174)
+obstacle_type = 2
+
+[node name="FinalRock_128" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2036, 174)
+obstacle_type = 2
+
+[node name="FinalRockTop_129" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2028, 160)
+obstacle_type = 2
+
+[node name="EndWall_1" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 14)
+obstacle_type = 4
+
+[node name="EndWall_2" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 30)
+obstacle_type = 4
+
+[node name="EndWall_3" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 46)
+obstacle_type = 4
+
+[node name="EndWall_4" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 62)
+obstacle_type = 4
+
+[node name="EndWall_5" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 78)
+obstacle_type = 4
+
+[node name="EndWall_6" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 94)
+obstacle_type = 4
+
+[node name="EndWall_7" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 110)
+obstacle_type = 4
+
+[node name="EndWall_8" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 126)
+obstacle_type = 4
+
+[node name="EndWall_9" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 142)
+obstacle_type = 4
+
+[node name="EndWall_10" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 158)
+obstacle_type = 4
+
+[node name="EndWall_11" parent="Obstacles" instance=ExtResource("6_obstacle")]
+position = Vector2(2128, 174)
+obstacle_type = 4
+
+[node name="Coins" type="Node2D" parent="."]
+
+[node name="Coin_1" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(108, 98)
+
+[node name="Coin_2" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(128, 82)
+
+[node name="Coin_3" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(148, 74)
+
+[node name="Coin_4" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(168, 82)
+
+[node name="Coin_5" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(188, 98)
+
+[node name="Coin_6" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(236, 122)
+
+[node name="Coin_7" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(268, 134)
+
+[node name="Coin_8" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(300, 122)
+
+[node name="Coin_9" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(444, 94)
+
+[node name="Coin_10" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(464, 94)
+
+[node name="Coin_11" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(484, 94)
+
+[node name="Coin_12" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(644, 72)
+
+[node name="Coin_13" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(666, 56)
+
+[node name="Coin_14" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(644, 122)
+
+[node name="Coin_15" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(666, 138)
+
+[node name="Coin_16" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(776, 52)
+
+[node name="Coin_17" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(808, 52)
+
+[node name="Coin_18" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(752, 142)
+
+[node name="Coin_19" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(772, 132)
+
+[node name="Coin_20" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(792, 128)
+
+[node name="Coin_21" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(812, 132)
+
+[node name="Coin_22" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(832, 142)
+
+[node name="Coin_23" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1044, 62)
+
+[node name="Coin_24" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1068, 62)
+
+[node name="Coin_25" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1152, 62)
+
+[node name="Coin_26" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1176, 62)
+
+[node name="Coin_27" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1212, 72)
+
+[node name="Coin_28" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1232, 92)
+
+[node name="Coin_29" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1252, 114)
+
+[node name="Coin_30" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1274, 132)
+
+[node name="Coin_31" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1324, 126)
+
+[node name="Coin_32" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1418, 126)
+
+[node name="Coin_33" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1442, 126)
+
+[node name="Coin_34" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1512, 116)
+
+[node name="Coin_35" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1544, 102)
+
+[node name="Coin_36" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1576, 94)
+
+[node name="Coin_37" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1840, 108)
+
+[node name="Coin_38" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1880, 102)
+
+[node name="Coin_39" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1920, 92)
+
+[node name="Coin_40" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(1960, 78)
+
+[node name="Coin_41" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(2000, 62)
+
+[node name="Coin_42" parent="Coins" instance=ExtResource("8_coin")]
+position = Vector2(2040, 48)
+
+[node name="WaterExit" parent="." instance=ExtResource("7_exit")]
+position = Vector2(2088, 42)
+
+[node name="VisionPlayer" parent="." instance=ExtResource("5_player")]
+position = Vector2(52, 98)
+
+[node name="DebugHUD" type="CanvasLayer" parent="."]
+
+[node name="StatusLabel" type="Label" parent="DebugHUD"]
+visible = false
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 284.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 8
+text = "HandTracker"
